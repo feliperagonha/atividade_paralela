@@ -172,4 +172,4 @@ public class Ordenadora extends Thread {
 
         return texto;
     }
-}
+}

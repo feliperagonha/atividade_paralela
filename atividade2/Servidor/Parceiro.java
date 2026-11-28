@@ -37,6 +37,7 @@ public class Parceiro
         try
         {
             this.transmissor.writeObject (x);
+            this.transmissor.reset       (); // ajuste: nao acumula na memoria os vetores ja enviados
             this.transmissor.flush       ();
         }
         catch (IOException erro)
@@ -47,16 +48,19 @@ public class Parceiro
 
     public Comunicado espie () throws Exception
     {
+        this.mutEx.acquireUninterruptibly();
         try
         {
-            this.mutEx.acquireUninterruptibly();
             if (this.proximoComunicado==null) this.proximoComunicado = (Comunicado)this.receptor.readObject();
-            this.mutEx.release();
             return this.proximoComunicado;
         }
         catch (Exception erro)
         {
             throw new Exception ("Erro de recepcao");
+        }
+        finally
+        {
+            this.mutEx.release(); // ajuste: libera mesmo se a leitura falhar
         }
     }
 

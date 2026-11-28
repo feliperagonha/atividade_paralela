@@ -142,4 +142,4 @@ public class Misturadora extends Thread {
 
         return texto;
     }
-}
+}

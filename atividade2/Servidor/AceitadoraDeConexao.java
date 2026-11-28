@@ -52,6 +52,16 @@ public class AceitadoraDeConexao extends Thread
             catch (Exception erro)
             {} // sei que passei parametros corretos para o construtor
             supervisoraDeConexao.start();
+
+            // atende um cliente por vez: so aceita o proximo quando este terminar
+            try
+            {
+                supervisoraDeConexao.join();
+            }
+            catch (InterruptedException erro)
+            {
+                return;
+            }
         }
     }
 }

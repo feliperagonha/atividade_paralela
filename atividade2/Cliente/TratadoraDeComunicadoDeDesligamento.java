@@ -26,7 +26,9 @@ public class TratadoraDeComunicadoDeDesligamento extends Thread
 				}
 			}
 			catch (Exception erro)
-			{}
+			{
+				return; // ajuste: conexao encerrada, nao ha mais o que vigiar
+			}
         }
     }
 }

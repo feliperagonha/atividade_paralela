@@ -47,8 +47,10 @@ public class Servidor
             catch (Exception erro)
             {}
 
-            if (comando != null
-                    && comando.toLowerCase().equals("desativar"))
+            if (comando==null)
+                return; // sem teclado (entrada encerrada): a aceitadora continua atendendo
+
+            if (comando.trim().equalsIgnoreCase("desativar"))
             {
                 synchronized (usuarios)
                 {

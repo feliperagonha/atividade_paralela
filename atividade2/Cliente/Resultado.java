@@ -1,19 +1,19 @@
-public class Resultado extends Comunicado {
-    private byte[] vetorOrdenado;
-    private long tempoOrdenacao;
+public class Resultado extends Comunicado
+{
+    private byte[] vetorResultante;
 
-    public Resultado(
-            byte[] vetorOrdenado,
-            long tempoOrdenacao) {
-        this.vetorOrdenado = vetorOrdenado;
-        this.tempoOrdenacao = tempoOrdenacao;
+    public Resultado (byte[] vetorResultante)
+    {
+        this.vetorResultante = vetorResultante;
     }
 
-    public byte[] getVetorOrdenado() {
-        return this.vetorOrdenado;
+    public byte[] getVetorResultante ()
+    {
+        return this.vetorResultante;
     }
 
-    public long getTempoOrdenacao() {
-        return this.tempoOrdenacao;
+    public String toString ()
+    {
+        return ("vetor com "+this.vetorResultante.length+" elementos");
     }
 }
