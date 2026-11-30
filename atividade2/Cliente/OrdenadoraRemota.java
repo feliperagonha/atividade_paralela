@@ -22,6 +22,7 @@ public class OrdenadoraRemota extends Thread
     public void run ()
     {
         System.out.println ("["+getName()+"] enviando "+this.parte.length+" elementos");
+        this.servidor.iniciarOperacao();
 
         try
         {
@@ -49,6 +50,10 @@ public class OrdenadoraRemota extends Thread
         catch (Exception erro)
         {
             this.erro = erro;
+        }
+        finally
+        {
+            this.servidor.terminarOperacao();
         }
     }
 

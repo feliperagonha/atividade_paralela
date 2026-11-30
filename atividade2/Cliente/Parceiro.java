@@ -12,6 +12,7 @@ public class Parceiro
     private Comunicado proximoComunicado=null;
 
     private Semaphore mutEx = new Semaphore (1,true);
+    private Semaphore operacaoMutEx = new Semaphore (1,true);
 
     public Parceiro (Socket             conexao,
                      ObjectInputStream  receptor,
@@ -44,6 +45,16 @@ public class Parceiro
         {
             throw new Exception ("Erro de transmissao");
         }
+    }
+
+    public void iniciarOperacao ()
+    {
+        this.operacaoMutEx.acquireUninterruptibly();
+    }
+
+    public void terminarOperacao ()
+    {
+        this.operacaoMutEx.release();
     }
 
     public Comunicado espie () throws Exception

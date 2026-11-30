@@ -24,6 +24,7 @@ public class MisturadoraRemota extends Thread
     public void run ()
     {
         System.out.println ("["+getName()+"] juntando "+this.vetor1.length+" + "+this.vetor2.length+" elementos");
+        this.servidor.iniciarOperacao();
 
         try
         {
@@ -50,6 +51,10 @@ public class MisturadoraRemota extends Thread
         catch (Exception erro)
         {
             this.erro = erro;
+        }
+        finally
+        {
+            this.servidor.terminarOperacao();
         }
     }
 

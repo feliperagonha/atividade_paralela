@@ -387,7 +387,8 @@ public class Cliente
             MisturadoraRemota[] misturadoras = new MisturadoraRemota [partes.length/2];
             for (int i=0; i<misturadoras.length; i++)
             {
-                misturadoras[i] = new MisturadoraRemota (servidores.get (maisPotentesPrimeiro[i]),
+                int indiceServidor = i % servidores.size();
+                misturadoras[i] = new MisturadoraRemota (servidores.get (maisPotentesPrimeiro[indiceServidor]),
                                                          partes[2*i], partes[2*i+1]);
                 misturadoras[i].setName ("MisturadoraRemota-"+rodada+"-"+(i+1));
                 misturadoras[i].start ();

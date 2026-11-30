@@ -157,6 +157,12 @@ public class Main {
             quantidadeOrdenadoras = 1;
         }
 
+        quantidadeOrdenadoras =
+                Math.min(
+                        quantidadeOrdenadoras,
+                        vetor.length
+                );
+
 
         System.out.println();
 
